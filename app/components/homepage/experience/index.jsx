@@ -7,15 +7,15 @@ import dynamic from "next/dynamic";
 import GlowCard from "../../helper/glow-card";
 import experienceJson from "../../../assets/lottie/code.json";
 
-// Disable SSR for Lottie
+// Dynamically import Lottie component to prevent SSR issues
 const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
 
-// Ensure the correct JSON data
-const experienceData = experienceJson.default ?? experienceJson;
+// Ensure correct JSON data is passed
+const animationData = experienceJson?.default ?? experienceJson;
 
-function Experience() {
+export default function Experience() {
   return (
     <div
       id="experience"
@@ -43,17 +43,16 @@ function Experience() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
           <div className="flex justify-center items-start">
             <div className="w-full h-full">
-              {/* Pass the correct JSON data */}
-              <AnimationLottie animationPath={experienceData} />
+              <AnimationLottie animationPath={animationData} />
             </div>
           </div>
 
           <div>
             <div className="flex flex-col gap-6">
-              {experiences.map((experienceItem) => (
+              {experiences.map((exp) => (
                 <GlowCard
-                  key={experienceItem.id}
-                  identifier={`experience-${experienceItem.id}`}
+                  key={exp.id}
+                  identifier={`experience-${exp.id}`}
                 >
                   <div className="p-3 relative">
                     <Image
@@ -65,7 +64,7 @@ function Experience() {
                     />
                     <div className="flex justify-center">
                       <p className="text-xs sm:text-sm text-[#16f2b3]">
-                        {experienceItem.duration}
+                        {exp.duration}
                       </p>
                     </div>
                     <div className="flex items-center gap-x-8 px-3 py-5">
@@ -74,10 +73,10 @@ function Experience() {
                       </div>
                       <div>
                         <p className="text-base sm:text-xl mb-2 font-medium uppercase">
-                          {experienceItem.title}
+                          {exp.title}
                         </p>
                         <p className="text-sm sm:text-base">
-                          {experienceItem.company}
+                          {exp.company}
                         </p>
                       </div>
                     </div>
@@ -91,5 +90,6 @@ function Experience() {
     </div>
   );
 }
+
 
 export default Experience;
