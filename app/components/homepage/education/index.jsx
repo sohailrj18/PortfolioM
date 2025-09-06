@@ -9,7 +9,7 @@ const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
 import lottieFile from "../../../assets/lottie/study.json";
-
+const studyAnimation = lottieJson.default ?? lottieJson;
 
 
 function Education() {
