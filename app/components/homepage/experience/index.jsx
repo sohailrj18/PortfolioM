@@ -5,13 +5,15 @@ import Image from "next/image";
 import { BsPersonWorkspace } from "react-icons/bs";
 import dynamic from "next/dynamic";
 import GlowCard from "../../helper/glow-card";
-import experience from "../../../assets/lottie/code.json";
+import experienceJson from "../../../assets/lottie/code.json";
+
+// Disable SSR for Lottie
 const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
-const experienceData = experienceJson.default ?? experienceJson;
-<AnimationLottie animationPath={experienceData} />
 
+// Ensure the correct JSON data
+const experienceData = experienceJson.default ?? experienceJson;
 
 function Experience() {
   return (
@@ -41,7 +43,8 @@ function Experience() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
           <div className="flex justify-center items-start">
             <div className="w-full h-full">
-              <AnimationLottie animationPath={experience} />
+              {/* Pass the correct JSON data */}
+              <AnimationLottie animationPath={experienceData} />
             </div>
           </div>
 
