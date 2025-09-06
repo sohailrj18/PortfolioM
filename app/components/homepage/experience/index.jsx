@@ -10,6 +10,7 @@ const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
 const experienceData = experienceJson.default ?? experienceJson;
+<AnimationLottie animationPath={experienceData} />
 
 
 function Experience() {
