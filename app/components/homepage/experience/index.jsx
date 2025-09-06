@@ -7,12 +7,12 @@ import dynamic from "next/dynamic";
 import GlowCard from "../../helper/glow-card";
 import experienceJson from "../../../assets/lottie/code.json";
 
-// Dynamically import Lottie component to prevent SSR issues
+// Dynamically import Lottie to prevent SSR errors
 const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
 
-// Ensure correct JSON data is passed
+// Correctly reference the JSON data
 const animationData = experienceJson?.default ?? experienceJson;
 
 export default function Experience() {
@@ -90,6 +90,3 @@ export default function Experience() {
     </div>
   );
 }
-
-
-export default Experience;
