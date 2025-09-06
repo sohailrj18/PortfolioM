@@ -9,7 +9,7 @@ import experience from "../../../assets/lottie/code.json";
 const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
-const experience = experienceJson.default ?? experienceJson;
+const experienceData = experienceJson.default ?? experienceJson;
 
 
 function Experience() {
