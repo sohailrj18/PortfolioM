@@ -5,7 +5,7 @@ import Image from "next/image";
 import { BsPersonWorkspace } from "react-icons/bs";
 import dynamic from "next/dynamic";
 import GlowCard from "../../helper/glow-card";
-import lottieFile from "../../../assets/lottie/study.json";
+import studyJson from "../../../assets/lottie/study.json";
 const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
@@ -46,7 +46,7 @@ function Education() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
           <div className="flex justify-center items-start">
             <div className="w-3/4 h-3/4">
-              <AnimationLottie animationPath={lottieFile} />
+              <AnimationLottie animationPath={studyData} />
             </div>
           </div>
 
