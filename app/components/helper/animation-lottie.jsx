@@ -1,6 +1,6 @@
 "use client"; // Make sure this runs only on client
 import { useEffect, useRef } from "react";
-import lottie from "lottie-web";
+import lottie from "lottie-react";
 
 function AnimationLottie({ animationPath, loop = true, autoplay = true, className }) {
   const container = useRef(null);
