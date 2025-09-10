@@ -5,7 +5,7 @@ import Image from "next/image";
 import { BsPersonWorkspace } from "react-icons/bs";
 import dynamic from "next/dynamic";
 import GlowCard from "../../helper/glow-card";
-import studyJson from "../../../assets/lottie/study.json";
+import lottieFile from "../../../assets/lottie/study.json";
 const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
   ssr: false,
 });
