@@ -1,26 +1,12 @@
-// @flow strict
-import Link from 'next/link';
-import { CgGitFork } from "react-icons/cg";
-import { IoStar } from "react-icons/io5";
+import Link from "next/link";
 
-function Footer() {
+export default function Footer() {
   return (
-    <div className="relative border-t bg-[#0d1224] border-[#353951] text-white">
-      <div className="mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-6 lg:py-10">
-        <div className="flex justify-center -z-40">
-          <div className="absolute top-0 h-[1px] w-1/2  bg-gradient-to-r from-transparent via-violet-500 to-transparent"></div>
-        </div>
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          <p className="text-sm">
-            © Developer Portfolio by <Link target="_blank" href="https://www.linkedin.com/in/sohailrj18/" className="text-[#16f2b3]">Mohammed Sohail</Link>
-          </p>
-          <div className="flex items-center gap-5">
-           
-          </div>
-        </div>
+    <footer className="border-t border-[#e1e5df] bg-[#eff1ec]">
+      <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-3 px-5 py-7 text-center sm:flex-row sm:px-8 sm:text-left lg:px-10">
+        <p className="text-xs text-[#66716b]">© {new Date().getFullYear()} Mohammed Sohail. Built with care.</p>
+        <Link href="https://www.linkedin.com/in/sohailrj18/" target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#52796f] transition-colors hover:text-[#202522]">Connect on LinkedIn</Link>
       </div>
-    </div >
+    </footer>
   );
-};
-
-export default Footer;
+}
