@@ -1,97 +1,18 @@
-"use client";
-// @flow strict
 import { educations } from "@/utils/data/educations";
-import Image from "next/image";
-import { BsPersonWorkspace } from "react-icons/bs";
-import dynamic from "next/dynamic";
-import GlowCard from "../../helper/glow-card";
-import studyJson from "../../../assets/lottie/study.json";
-const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
-  ssr: false,
-});
+import { FiBookOpen } from "react-icons/fi";
 
-const studyData = studyJson.default ?? studyJson;
-
-
-function Education() {
+export default function Education() {
   return (
-    <div
-      id="education"
-      className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
-    >
-      <Image
-        src="/section.svg"
-        alt="Hero"
-        width={1572}
-        height={795}
-        className="absolute top-0 -z-10"
-      />
-      <div className="flex justify-center -translate-y-[1px]">
-        <div className="w-3/4">
-          <div className="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent  w-full" />
-        </div>
+    <section id="education" className="section-space scroll-mt-28">
+      <div className="section-heading"><div><p className="section-kicker">Academic background</p><h2 className="mt-1 text-2xl font-bold tracking-tight text-[#202522] sm:text-3xl">Education</h2></div></div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {educations.map((item) => (
+          <article key={item.id} className="surface-card flex gap-4 p-5 sm:p-6">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#edf2ed] text-[#52796f]"><FiBookOpen size={22} /></div>
+            <div><p className="text-xs font-bold uppercase tracking-[.12em] text-[#52796f]">{item.duration}</p><h3 className="mt-2 text-base font-bold text-[#202522]">{item.title}</h3><p className="mt-1 text-sm leading-6 text-[#66716b]">{item.institution}</p></div>
+          </article>
+        ))}
       </div>
-
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Educations
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
-
-      <div className="py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="flex justify-center items-start">
-            <div className="w-3/4 h-3/4">
-              <AnimationLottie animationPath={studyData} />
-            </div>
-          </div>
-
-          <div>
-            <div className="flex flex-col gap-6">
-              {educations.map((education) => (
-                <GlowCard
-                  key={education.id}
-                  identifier={`education-${education.id}`}
-                >
-                  <div className="p-3 relative text-white">
-                    <Image
-                      src="/blur-23.svg"
-                      alt="Hero"
-                      width={1080}
-                      height={200}
-                      className="absolute bottom-0 opacity-80"
-                    />
-                    <div className="flex justify-center">
-                      <p className="text-xs sm:text-sm text-[#16f2b3]">
-                        {education.duration}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-x-8 px-3 py-5">
-                      <div className="text-violet-500 transition-all duration-300 hover:scale-125">
-                        <BsPersonWorkspace size={36} />
-                      </div>
-                      <div>
-                        <p className="text-base sm:text-xl mb-2 font-medium uppercase">
-                          {education.title}
-                        </p>
-                        <p className="text-sm sm:text-base">
-                          {education.institution}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </GlowCard>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }
-
-export default Education;
