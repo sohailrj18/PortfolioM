@@ -1,30 +1,23 @@
 export const skillsData = {
   core: [
-    'HTML',
-    'CSS',
-    'Javascript',
-    'Typescript',
-    'React',
-    'Next JS',
-    'Tailwind',
-    'Node.js',
-    'Express.js',
-    'MongoDB',
-    'Prisma',
-    'MySQL',
-    'Git',
-    'Docker'
+    "Java",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "SCSS",
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Git",
+    "GitHub"
   ],
   additional: [
-    'REST APIs',
-    'Zustand',
-    'Ant Design',
-    'JWT Authentication',
-    'Session Management',
-    'CRUD',
-    'Dashboard Systems',
-    'Postman',
-    'Component Architecture',
-    'Performance Optimization'
+    "TypeScript",
+    "DBMS",
+    "Leadership",
+    "Time Management",
+    "Communication",
+    "Multitasking"
   ]
 };
