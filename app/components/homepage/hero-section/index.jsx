@@ -12,17 +12,17 @@ export default function HeroSection() {
       <div className="max-w-4xl">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d7e2da] bg-[#edf2ed] px-3.5 py-2 text-xs font-semibold text-[#3f665c]">
           <span className="h-2 w-2 rounded-full bg-[#52796f]" />
-          Open to full-stack opportunities
+          Available for frontend opportunities
         </div>
         <p className="section-kicker mb-4">Hello, I&apos;m</p>
         <h1 className="max-w-3xl text-4xl font-bold leading-[1.12] tracking-[-.045em] text-[#202522] sm:text-5xl lg:text-[4.4rem]">
           Mohammed Sohail<span className="text-[#52796f]">.</span>
         </h1>
         <h2 className="mt-5 text-xl font-semibold tracking-tight text-[#3f665c] sm:text-2xl">
-          MERN Stack Developer
+          React &amp; Frontend Developer
         </h2>
         <p className="mt-6 max-w-2xl text-base leading-8 text-[#66716b] sm:text-lg">
-          I build full-stack web applications using React, Node.js, Express, MongoDB and TypeScript, with a focus on REST APIs, authentication, interactive dashboards and workflow-based applications.
+          I build responsive web experiences, interactive dashboards and practical applications with React, JavaScript and modern frontend tools.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link href="/#contact" className="inline-flex items-center gap-2 rounded-full bg-[#52796f] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#52796f]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#3f665c]">
