@@ -17,6 +17,8 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const tagManagerId = process.env.NEXT_PUBLIC_GTM;
+
   return (
     <html lang="en">
       <body className={inter.className}>
@@ -28,7 +30,7 @@ export default function RootLayout({ children }) {
         </main>
         <Footer />
       </body>
-      <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM} />
+      {tagManagerId ? <GoogleTagManager gtmId={tagManagerId} /> : null}
     </html>
   );
 }

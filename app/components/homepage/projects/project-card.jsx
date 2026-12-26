@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowUpRight, FiCode2 } from "react-icons/fi";
+import { FiArrowUpRight, FiCode } from "react-icons/fi";
 
 export default function ProjectCard({ project }) {
   const hasCode = Boolean(project.code);
@@ -8,7 +8,7 @@ export default function ProjectCard({ project }) {
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden p-6 sm:p-7">
       <div className="mb-5 flex items-center justify-between">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf2ed] text-[#52796f]"><FiCode2 size={21} /></span>
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf2ed] text-[#52796f]"><FiCode size={21} /></span>
         <span className="rounded-full border border-[#e1e7e0] px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-[#718078]">{project.role || "Project"}</span>
       </div>
       <h3 className="text-xl font-bold tracking-tight text-[#202522] transition-colors duration-200 group-hover:text-[#3f665c]">{project.name}</h3>
