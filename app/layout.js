@@ -11,9 +11,9 @@ import "./css/globals.scss";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Mohammed Sohail | React & Frontend Developer",
+  title: "Mohammed Sohail | MERN Stack Developer",
   description:
-    "Portfolio of Mohammed Sohail — React-focused web developer building responsive interfaces, dashboards and practical web applications.",
+    "Portfolio of Mohammed Sohail — MERN Stack Developer building full-stack web applications, responsive interfaces, dashboards and workflow tools.",
 };
 
 export default function RootLayout({ children }) {
