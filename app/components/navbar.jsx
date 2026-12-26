@@ -6,7 +6,6 @@ const links = [
   ["Skills", "/#skills"],
   ["Projects", "/#projects"],
   ["Education", "/#education"],
-  ["Achievements", "/#achievements"],
 ];
 
 export default function Navbar() {
