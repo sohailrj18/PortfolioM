@@ -6,7 +6,6 @@ import Experience from "./components/homepage/experience";
 import Skills from "./components/homepage/skills";
 import Projects from "./components/homepage/projects";
 import Education from "./components/homepage/education";
-import Achievements from "./components/homepage/achievements";
 import ContactSection from "./components/homepage/contact";
 
 export default function Home() {
@@ -18,7 +17,6 @@ export default function Home() {
       <Skills />
       <Projects />
       <Education />
-      <Achievements />
       <ContactSection />
     </div>
   );
