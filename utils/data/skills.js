@@ -1,24 +1,30 @@
 export const skillsData = {
-  // Core technologies with available technology logos
   core: [
-    "Javascript",
-    "React",
+    'HTML',
+    'CSS',
+    'Javascript',
+    'Typescript',
+    'React',
+    'Next JS',
+    'Tailwind',
+    'Node.js',
+    'Express.js',
+    'MongoDB',
+    'Prisma',
+    'MySQL',
+    'Git',
+    'Docker'
   ],
-  // Supporting skills are shown as a compact text list
   additional: [
-    "Java",
-    "HTML5",
-    "CSS3",
-    "SCSS",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "DBMS",
-    "Git",
-    "GitHub",
-    "Leadership",
-    "Time Management",
-    "Communication",
-    "Multitasking"
+    'REST APIs',
+    'Zustand',
+    'Ant Design',
+    'JWT Authentication',
+    'Session Management',
+    'CRUD',
+    'Dashboard Systems',
+    'Postman',
+    'Component Architecture',
+    'Performance Optimization'
   ]
 };
