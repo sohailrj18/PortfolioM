@@ -8,7 +8,7 @@ export default function AboutSection() {
         <div>
           <p className="max-w-3xl text-base leading-8 text-[#66716b]">{personalData.description}</p>
           <div className="mt-6 flex flex-wrap gap-2">
-            {["React.js", "JavaScript", "TypeScript", "REST APIs", "Responsive UI"].map((item) => <span key={item} className="rounded-full border border-[#dfe6df] bg-[#f5f7f3] px-3 py-1.5 text-xs font-semibold text-[#52796f]">{item}</span>)}
+            {["React", "Node.js", "Express", "MongoDB", "TypeScript", "REST APIs"].map((item) => <span key={item} className="rounded-full border border-[#dfe6df] bg-[#f5f7f3] px-3 py-1.5 text-xs font-semibold text-[#52796f]">{item}</span>)}
           </div>
         </div>
         <div className="rounded-2xl bg-[#edf2ed] p-5 lg:min-w-[190px]">

@@ -13,6 +13,9 @@ export default function Experience() {
               <p className="text-xs font-bold uppercase tracking-[.12em] text-[#52796f]">{item.duration}</p>
               <h3 className="mt-2 text-lg font-bold text-[#202522]">{item.title}</h3>
               <p className="mt-1 text-sm text-[#66716b]">{item.company}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[#66716b]">
+                {item.description.map((line) => <li key={line}>{line}</li>)}
+              </ul>
             </div>
           </article>
         ))}

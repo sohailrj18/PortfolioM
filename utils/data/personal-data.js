@@ -1,7 +1,7 @@
 export const personalData = {
   name: "Mohammed Sohail",
-  designation: "React & Frontend Developer",
-  description: "I am a web developer focused on building responsive interfaces and practical web applications with React, JavaScript and TypeScript. I have experience working with component-driven UI, state management, API integration and authentication flows. I enjoy breaking down product requirements into clear user workflows and maintainable frontend code.",
+  designation: "MERN Stack Developer",
+  description: "MERN Stack Developer experienced in building full-stack web applications using React, Node.js, Express, MongoDB, and TypeScript. Skilled in developing REST APIs, authentication systems, interactive dashboards, and workflow-based applications. Combines hands-on freelance development experience with a strong understanding of business requirements to build practical, maintainable software solutions.",
   email: "07mohammedsohail@gmail.com",
   phone: "+91 7891084443",
   github: "https://github.com/sohailrj18",
