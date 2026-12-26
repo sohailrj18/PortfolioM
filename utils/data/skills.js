@@ -1,4 +1,5 @@
 export const skillsData = {
+  // Core technologies with available technology logos
   core: [
     'HTML',
     'CSS',
@@ -7,15 +8,16 @@ export const skillsData = {
     'React',
     'Next JS',
     'Tailwind',
-    'Node.js',
-    'Express.js',
     'MongoDB',
     'Prisma',
     'MySQL',
     'Git',
     'Docker'
   ],
+  // Supporting skills displayed as a compact text list
   additional: [
+    'Node.js',
+    'Express.js',
     'REST APIs',
     'Zustand',
     'Ant Design',
