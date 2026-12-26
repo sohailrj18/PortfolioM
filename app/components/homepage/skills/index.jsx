@@ -41,7 +41,7 @@ export default function Skills() {
       </div>
 
       <div className="mt-7 border-t border-[#e1e5df] pt-5">
-        <h3 className="text-sm font-bold text-[#303a34]">Additional tools &amp; competencies</h3>
+        <h3 className="text-sm font-bold text-[#303a34]">Additional skills</h3>
         <p className="mt-3 text-sm leading-7 text-[#66716b]">
           {skillsData.additional.join("  ·  ")}
         </p>
