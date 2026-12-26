@@ -1,6 +1,5 @@
 export const personalData = {
   name: "Mohammed Sohail",
-  profile: "/profile.jpeg",
   designation: "React & Frontend Developer",
   description: "I am a web developer focused on building responsive interfaces and practical web applications with React, JavaScript and TypeScript. I have experience working with component-driven UI, state management, API integration and authentication flows. I enjoy breaking down product requirements into clear user workflows and maintainable frontend code.",
   email: "07mohammedsohail@gmail.com",
