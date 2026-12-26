@@ -1,113 +1,48 @@
 "use client";
-// @flow strict
 import { isValidEmail } from "@/utils/check-email";
 import { useState } from "react";
 import { TbMailForward } from "react-icons/tb";
-import { toast } from "react-toastify";
 
-function ContactForm() {
+export default function ContactForm() {
+  const [userInput, setUserInput] = useState({ name: "", email: "", message: "" });
   const [error, setError] = useState({ email: false, required: false });
-  const [isLoading, setIsLoading] = useState(false);
-  const [userInput, setUserInput] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
 
-  const checkRequired = () => {
-    if (userInput.email && userInput.message && userInput.name) {
-      setError({ ...error, required: false });
-    }
+  const updateField = (field, value) => setUserInput((current) => ({ ...current, [field]: value }));
+
+  const handleSendWhatsApp = (event) => {
+    event.preventDefault();
+    const missing = !userInput.name.trim() || !userInput.email.trim() || !userInput.message.trim();
+    const invalidEmail = !isValidEmail(userInput.email);
+    setError({ required: missing, email: invalidEmail });
+    if (missing || invalidEmail) return;
+
+    const phoneNumber = "917891084443";
+    const message = `Name: ${userInput.name}\nEmail: ${userInput.email}\nMessage: ${userInput.message}`;
+    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
-  const handleSendWhatsApp = (e) => {
-    e.preventDefault();
-
-    if (!userInput.email || !userInput.message || !userInput.name) {
-      setError({ ...error, required: true });
-      return;
-    } else if (error.email) {
-      return;
-    } else {
-      setError({ ...error, required: false });
-    }
-
-    const phoneNumber = "917891084443"; // +91 7891084443 (without +)
-    const text = `Name: ${userInput.name}%0AEmail: ${userInput.email}%0AMessage: ${userInput.message}`;
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
-
-    window.open(whatsappUrl, "_blank");
-  };
+  const fieldClass = "w-full rounded-xl border border-[#dfe5de] bg-[#fbfcfa] px-4 py-3 text-sm text-[#202522] outline-none transition-all placeholder:text-[#9aa39d] focus:border-[#78988b] focus:ring-4 focus:ring-[#52796f]/10";
 
   return (
-    <div>
-      <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">Contact with me</p>
-      <div className="max-w-3xl text-white rounded-lg border border-[#464c6a] p-3 lg:p-5">
-        <p className="text-sm text-[#d3d8e8]">{"If you have any questions or concerns, please don't hesitate to contact me. I am open to any work opportunities that align with my skills and interests."}</p>
-        <div className="mt-6 flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Name: </label>
-            <input
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
-              type="text"
-              maxLength="100"
-              required={true}
-              onChange={(e) => setUserInput({ ...userInput, name: e.target.value })}
-              onBlur={checkRequired}
-              value={userInput.name}
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Email: </label>
-            <input
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
-              type="email"
-              maxLength="100"
-              required={true}
-              value={userInput.email}
-              onChange={(e) => setUserInput({ ...userInput, email: e.target.value })}
-              onBlur={() => {
-                checkRequired();
-                setError({ ...error, email: !isValidEmail(userInput.email) });
-              }}
-            />
-            {error.email && <p className="text-sm text-red-400">Please provide a valid email!</p>}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Message: </label>
-            <textarea
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
-              maxLength="500"
-              name="message"
-              required={true}
-              onChange={(e) => setUserInput({ ...userInput, message: e.target.value })}
-              onBlur={checkRequired}
-              rows="4"
-              value={userInput.message}
-            />
-          </div>
-          <div className="flex flex-col items-center gap-3">
-            {error.required && <p className="text-sm text-red-400">
-              All fiels are required!
-            </p>}
-            <button
-              className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
-              role="button"
-              onClick={handleSendWhatsApp}
-              disabled={isLoading}
-            >
-              <span className="flex items-center gap-1">
-                Send Message
-                <TbMailForward size={20} />
-              </span>
-            </button>
-          </div>
-        </div>
+    <form onSubmit={handleSendWhatsApp} className="surface-card p-6 sm:p-8">
+      <h3 className="text-xl font-bold text-[#202522]">Send a message</h3>
+      <p className="mt-2 text-sm leading-6 text-[#66716b]">Fill in the details below and continue the conversation on WhatsApp.</p>
+      <div className="mt-6 grid gap-4">
+        <label className="grid gap-2 text-sm font-semibold text-[#3d4841]">Your name
+          <input className={fieldClass} type="text" maxLength={100} autoComplete="name" placeholder="Enter your name" value={userInput.name} onChange={(e) => updateField("name", e.target.value)} />
+        </label>
+        <label className="grid gap-2 text-sm font-semibold text-[#3d4841]">Email address
+          <input className={fieldClass} type="email" maxLength={100} autoComplete="email" placeholder="you@example.com" value={userInput.email} onChange={(e) => { updateField("email", e.target.value); setError((current) => ({ ...current, email: false })); }} />
+        </label>
+        <label className="grid gap-2 text-sm font-semibold text-[#3d4841]">Message
+          <textarea className={fieldClass} rows={4} maxLength={500} placeholder="Tell me a little about what you have in mind..." value={userInput.message} onChange={(e) => updateField("message", e.target.value)} />
+        </label>
       </div>
-    </div>
+      {error.required && <p className="mt-3 text-xs font-medium text-red-600">Please complete all fields.</p>}
+      {error.email && <p className="mt-3 text-xs font-medium text-red-600">Please enter a valid email address.</p>}
+      <button type="submit" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#52796f] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3f665c]">
+        Send via WhatsApp <TbMailForward size={18} />
+      </button>
+    </form>
   );
-};
-
-export default ContactForm;
+}

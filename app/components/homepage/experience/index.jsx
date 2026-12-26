@@ -1,96 +1,22 @@
-"use client";
-// @flow strict
 import { experiences } from "@/utils/data/experience";
-import Image from "next/image";
 import { BsPersonWorkspace } from "react-icons/bs";
-import dynamic from "next/dynamic";
-import GlowCard from "../../helper/glow-card";
-import experienceJson from "../../../assets/lottie/code.json";
-
-// Dynamic Lottie component
-const AnimationLottie = dynamic(() => import("../../helper/animation-lottie"), {
-  ssr: false,
-});
-
-// Ensure JSON import works in Next.js
-const experienceData = experienceJson?.default ?? experienceJson;
 
 export default function Experience() {
   return (
-    <div
-      id="experience"
-      className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
-    >
-      {/* Background Section Image */}
-      <Image
-        src="/section.svg"
-        alt="Hero"
-        width={1572}
-        height={795}
-        className="absolute top-0 -z-10"
-      />
-
-      {/* Section Title */}
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Experiences
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
-
-      <div className="py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          {/* Lottie Animation */}
-          <div className="flex justify-center items-start">
-            <div className="w-full h-full">
-              <AnimationLottie animationPath={experienceData} />
+    <section id="experience" className="section-space scroll-mt-28">
+      <div className="section-heading"><div><p className="section-kicker">Where I have worked</p><h2 className="mt-1 text-2xl font-bold tracking-tight text-[#202522] sm:text-3xl">Experience</h2></div></div>
+      <div className="grid gap-4">
+        {experiences.map((item) => (
+          <article key={item.id} className="surface-card flex gap-4 p-5 sm:gap-6 sm:p-7">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#edf2ed] text-[#52796f]"><BsPersonWorkspace size={23} /></div>
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[.12em] text-[#52796f]">{item.duration}</p>
+              <h3 className="mt-2 text-lg font-bold text-[#202522]">{item.title}</h3>
+              <p className="mt-1 text-sm text-[#66716b]">{item.company}</p>
             </div>
-          </div>
-
-          {/* Experience Cards */}
-          <div>
-            <div className="flex flex-col gap-6">
-              {experiences.map((experienceItem) => (
-                <GlowCard
-                  key={experienceItem.id}
-                  identifier={`experience-${experienceItem.id}`}
-                >
-                  <div className="p-3 relative">
-                    <Image
-                      src="/blur-23.svg"
-                      alt="Hero"
-                      width={1080}
-                      height={200}
-                      className="absolute bottom-0 opacity-80"
-                    />
-                    <div className="flex justify-center">
-                      <p className="text-xs sm:text-sm text-[#16f2b3]">
-                        {experienceItem.duration}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-x-8 px-3 py-5">
-                      <div className="text-violet-500 transition-all duration-300 hover:scale-125">
-                        <BsPersonWorkspace size={36} />
-                      </div>
-                      <div>
-                        <p className="text-base sm:text-xl mb-2 font-medium uppercase">
-                          {experienceItem.title}
-                        </p>
-                        <p className="text-sm sm:text-base">
-                          {experienceItem.company}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </GlowCard>
-              ))}
-            </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
