@@ -6,6 +6,7 @@ export const skillsData = {
     "CSS3",
     "SCSS",
     "React",
+    "TypeScript",
     "Node.js",
     "Express.js",
     "MongoDB",
@@ -13,7 +14,6 @@ export const skillsData = {
     "GitHub"
   ],
   additional: [
-    "TypeScript",
     "DBMS",
     "Leadership",
     "Time Management",
