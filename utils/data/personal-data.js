@@ -7,5 +7,5 @@ export const personalData = {
   github: "https://github.com/sohailrj18",
   linkedIn: "https://www.linkedin.com/in/sohailrj18/",
   devUsername: "sohailrj18",
-  resume: "https://drive.google.com/file/d/1ocm_gHKXq5ZgfhZ41BxGoNLloWzVXZh2/view?usp=sharing"
+  resume: "https://drive.google.com/file/d/1hHD4ggBTiKeqML67bxSv2l1JKMw0lD_x/view?usp=sharing"
 };
