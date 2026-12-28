@@ -10,9 +10,30 @@ import "./css/globals.scss";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
+  metadataBase: new URL("https://mohdsohaildev.vercel.app"),
   title: "Mohammed Sohail | MERN Stack Developer",
   description:
     "Portfolio of Mohammed Sohail — MERN Stack Developer building full-stack web applications, responsive interfaces, dashboards and workflow tools.",
+  openGraph: {
+    type: "website",
+    url: "https://mohdsohaildev.vercel.app/",
+    title: "Mohammed Sohail | MERN Stack Developer",
+    description:
+      "Portfolio of Mohammed Sohail — MERN Stack Developer building full-stack web applications, responsive interfaces, dashboards and workflow tools.",
+    images: [
+      {
+        url: "/og-image.png",
+        alt: "Mohammed Sohail | MERN Stack Developer portfolio preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mohammed Sohail | MERN Stack Developer",
+    description:
+      "Portfolio of Mohammed Sohail — MERN Stack Developer building full-stack web applications, responsive interfaces, dashboards and workflow tools.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({ children }) {
