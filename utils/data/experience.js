@@ -1,13 +1,13 @@
 export const experiences = [
   {
     id: 1,
-    title: "Software Developer",
-    company: "Expleo",
-    duration: "March 2026 - Present",
+    title: "Freelance Full Stack Developer",
+    company: "Self-Employed",
+    duration: "February 2024 - Present",
   },
   {
     id: 2,
-    title: "Graduate Trainee – Real Estate Sales",
+    title: "Relationship Manager",
     company: "JM Financial Products Ltd.",
     duration: "June 2023 - January 2024",
   },
