@@ -7,7 +7,7 @@ import { RiContactsFill } from "react-icons/ri";
 
 export default function HeroSection() {
   return (
-    <section className="reveal-up flex min-h-[500px] items-center py-14 lg:py-16">
+    <section className="reveal-up flex items-center pt-12 pb-14 lg:pt-14 lg:pb-16">
       <div className="max-w-4xl">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d7e2da] bg-[#edf2ed] px-3.5 py-2 text-xs font-semibold text-[#3f665c]">
           <span className="h-2 w-2 rounded-full bg-[#52796f]" />
