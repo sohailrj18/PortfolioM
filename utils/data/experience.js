@@ -4,6 +4,11 @@ export const experiences = [
     title: "Freelance Full Stack Developer",
     company: "Self-Employed",
     duration: "February 2024 - Present",
+    responsibilities: [
+      "Developed and maintained web applications for freelance clients using React.js, TypeScript, Node.js and related technologies, based on project requirements.",
+      "Built REST API integrations, authentication workflows, CRUD operations and dynamic dashboards to support application functionality and business requirements.",
+      "Translated client requirements into functional features, implemented responsive interfaces, managed application state and resolved development issues throughout project delivery.",
+    ],
   },
   {
     id: 2,
