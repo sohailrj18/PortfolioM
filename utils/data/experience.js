@@ -15,5 +15,9 @@ export const experiences = [
     title: "Relationship Manager",
     company: "JM Financial Products Ltd.",
     duration: "June 2023 - January 2024",
+    responsibilities: [
+      "Managed client interactions, understood customer requirements and supported property sales activities through follow-ups and regular communication.",
+      "Coordinated with internal teams to maintain client records, manage documentation and support the sales process.",
+    ],
   },
 ];
