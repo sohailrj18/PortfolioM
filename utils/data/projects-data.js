@@ -2,11 +2,11 @@ export const projectsData = [
   {
     id: 1,
     name: "ParcelTrackr",
-    description: "A parcel management and tracking application developed as part of my work at Expleo. The frontend integrates with application APIs and Firebase authentication to support parcel-related user workflows and role-based screens.",
+    description: "A parcel management and tracking application developed as a freelance client project. This publicly accessible deployment is a demo version created to showcase the interface and parcel-related workflows; it is not the client's production application.",
     tools: ["React", "JavaScript", "Firebase", "REST APIs"],
-    role: "Professional project",
+    role: "Freelance client project",
     code: "https://github.com/sohailrj18/ParcelTrackr",
-    demo: "",
+    demo: "https://parcel-trackr-alpha.vercel.app/",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const projectsData = [
     tools: ["React", "TypeScript", "Zustand", "Ant Design"],
     role: "Personal project",
     code: "https://github.com/sohailrj18/workflow-canvas",
-    demo: "",
+    demo: "https://workflow-canvas-six.vercel.app/",
   },
   {
     id: 3,
